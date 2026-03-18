@@ -20,8 +20,8 @@ pub enum SileroError {
 /// Convenience alias for results returned by public Silero VAD functions.
 pub type Result<T> = std::result::Result<T, SileroError>;
 
-impl From<ort::Error> for SileroError {
-    fn from(value: ort::Error) -> Self {
+impl<T> From<ort::Error<T>> for SileroError {
+    fn from(value: ort::Error<T>) -> Self {
         Self::Message(value.to_string())
     }
 }
